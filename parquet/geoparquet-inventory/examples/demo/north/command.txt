@@ -1,0 +1,15 @@
+cd /home/prince/Documents/parquet/geoparquet-inventory
+duckdb -c "SELECT id, details.city AS city FROM read_parquet('examples/demo/north/city_points.parquet') ORDER BY id;"
+or
+duckdb -c "SELECT id, details.city AS city, geom FROM read_parquet('examples/demo/north/city_points.parquet') ORDER BY id;"
+
+installed from : https://duckdb.org/docs/2.0/installation?platform=linux&environment=cli
+
+The file also has a geom column that stores each city’s location as encoded bytes.
+
+GeoParquet files come from whoever publishes or exports the map data. A mapping team might export a dataset of roads or building outlines and put the files in a shared folder. A real public example is Overture Maps, which publishes building footprints, places, and transportation data as GeoParquet on AWS and Azure. Overture Maps data catalog
+
+The format itself builds on Apache Parquet, a format for storing tables. GeoParquet adds rules for storing map shapes and describing them in the file’s metadata. GeoParquet specification
+
+
+For the demo, I used sample files generated with DuckDB. In a real workflow, the input could come from a mapping team’s export or a public publisher like Overture Maps. Once the files are in a local folder, the pipeline scans them and produces an inventory so I can see what each file contains before importing it.
